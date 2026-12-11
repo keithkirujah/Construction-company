@@ -593,7 +593,7 @@
   const tourCount = document.getElementById('tourCount');
   const tourStatus = document.getElementById('tourStatus');
   const tourButtons = Array.from(document.querySelectorAll('.tour-room'));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tourReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeTourIndex = 0;
   let tourRequest = 0;
   let tourScrollQueued = false;
@@ -633,7 +633,7 @@
   tourButtons.forEach(button => button.addEventListener('click', () => {
     const index = Number(button.dataset.tourIndex);
     const top = tourStory.getBoundingClientRect().top + window.scrollY + index * window.innerHeight + 1;
-    window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' });
+    window.scrollTo({ top, behavior: tourReducedMotion ? 'auto' : 'smooth' });
     showTourRoom(index);
   }));
   document.getElementById('tourPrev').addEventListener('click', () => {
