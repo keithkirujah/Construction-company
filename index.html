@@ -445,6 +445,44 @@
     .has-js [data-reveal] { opacity:1;transform:none; }
   }
 
+
+  /* ============ AURORA GREEN ACCENTS ============ */
+  :root { --aurora:#0e9f70; }
+  html[data-theme="dark"] { --aurora:#62edb5; }
+  nav::after { background:linear-gradient(90deg,var(--signal),var(--aurora)); }
+  .hero::before {
+    background:radial-gradient(circle,color-mix(in srgb,var(--aurora) 16%,transparent) 0%,transparent 64%);
+    filter:none;
+  }
+  .hero-visual::before {
+    content:"";position:absolute;z-index:-1;inset:8% -8%;
+    border-radius:50%;
+    background:radial-gradient(ellipse at 52% 50%,color-mix(in srgb,var(--aurora) 23%,transparent),color-mix(in srgb,var(--signal) 9%,transparent) 42%,transparent 70%);
+    opacity:.86;pointer-events:none;
+  }
+  .hero h1 .accent {
+    background:linear-gradient(100deg,var(--accent) 10%,var(--aurora) 76%,var(--signal));
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .deck-note { border-left:4px solid var(--aurora); }
+  #tourCount { color:var(--signal); }
+  .tour-room[aria-pressed="true"] { outline:1px solid var(--aurora);outline-offset:2px; }
+  .tier::after { background:linear-gradient(180deg,var(--aurora),var(--signal)); }
+  .tier .bar i { background:linear-gradient(90deg,var(--accent),var(--aurora),var(--signal)); }
+  .proj:hover .img::after { border-color:var(--aurora); }
+  .trust .chip:nth-child(even)::before { background:var(--aurora); }
+  .cta::before {
+    background-image:linear-gradient(color-mix(in srgb,var(--aurora) 24%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--signal) 20%,transparent) 1px,transparent 1px);
+  }
+  .cta h2 em {
+    background:linear-gradient(90deg,var(--aurora),var(--signal));
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .cta .btn { background:linear-gradient(110deg,var(--aurora),var(--signal)); }
+  @media(max-width:700px) {
+    .hero-visual::before { inset:12% -2%;opacity:.68; }
+  }
+
 </style>
 </head>
 <body>
