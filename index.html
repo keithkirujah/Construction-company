@@ -161,6 +161,30 @@
   .value h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); max-width: 26ch; }
   .value h2 em { color: var(--accent); font-style: normal; }
 
+
+  /* ============ LIGHTWEIGHT HOME WALKTHROUGH ============ */
+  .tour-section { padding: clamp(4rem, 9vw, 8rem) 0; background: var(--paper-2); }
+  .tour-heading { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:2rem; }
+  .tour-heading h2 { max-width: 14ch; margin-top:.7rem; }
+  .tour-heading p { max-width:34ch; color:var(--muted); }
+  .tour-stage { position:relative; overflow:hidden; min-height:clamp(380px, 62vw, 680px); border-radius:var(--radius, 1rem); background:#20201d; color:white; isolation:isolate; touch-action:pan-y; }
+  .tour-stage > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .35s ease, transform .7s ease; }
+  .tour-stage.is-changing > img { opacity:.2; transform:scale(1.025); }
+  .tour-scrim { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(1rem,4vw,2.5rem); background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 36%,transparent 55%,rgba(0,0,0,.68)); pointer-events:none; }
+  .tour-topline { display:flex; justify-content:space-between; gap:1rem; align-items:center; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+  .tour-bottom { display:flex; align-items:end; justify-content:space-between; gap:1rem; }
+  .tour-bottom h3 { font-size:clamp(2rem,5vw,4rem); line-height:1; margin:0 0 .5rem; }
+  .tour-bottom p { margin:0; opacity:.85; }
+  .tour-controls { display:flex; gap:.5rem; pointer-events:auto; }
+  .tour-controls button { width:3rem;height:3rem;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(15,15,15,.34);color:white;font-size:1.25rem;cursor:pointer;backdrop-filter:blur(8px); }
+  .tour-controls button:hover,.tour-controls button:focus-visible { background:white;color:#111; }
+  .tour-rooms { display:flex; gap:.65rem; overflow:auto; padding:.9rem 0 0; scrollbar-width:thin; }
+  .tour-room { flex:0 0 auto; border:1px solid var(--line); border-radius:99px; background:transparent; color:var(--ink); padding:.7rem 1rem; cursor:pointer; }
+  .tour-room[aria-pressed="true"] { background:var(--ink);color:var(--paper);border-color:var(--ink); }
+  .tour-status { position:absolute; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+  @media(max-width:700px) { .tour-heading,.tour-bottom { align-items:flex-start; flex-direction:column; } .tour-stage { min-height:68vh; } .tour-controls { align-self:flex-end; } }
+  @media(prefers-reduced-motion:reduce) { .tour-stage > img { transition:none; } }
+
   /* ============ TIER CARDS ============ */
   .tiers { perspective: 1600px; }
   
@@ -322,6 +346,7 @@
     </div>
     <div class="nav-links">
       <a href="#services">Services</a>
+      <a href="#tour">Walkthrough</a>
       <a href="#work">Work</a>
       <a href="#trust">Why Us</a>
       <a href="#contact">Contact</a>
@@ -369,6 +394,31 @@
   <div class="wrap">
     <span class="eyebrow">From blueprint to handover</span>
     <h2 style="margin-top:.8rem">Built to last. Delivered on time. <em>Zero surprises.</em></h2>
+  </div>
+</section>
+
+<section class="tour-section" id="tour" aria-labelledby="tourTitle">
+  <div class="wrap">
+    <div class="tour-heading">
+      <div><span class="eyebrow">A closer look</span><h2 id="tourTitle">Step inside your next chapter.</h2></div>
+      <p>Move through the spaces and picture how your home could feel. Choose a room or swipe to explore.</p>
+    </div>
+    <figure class="tour-stage" id="tourStage" aria-label="Interactive home walkthrough">
+      <img id="tourImage" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80" alt="Warm modern living room with a view to the garden" fetchpriority="high" decoding="async">
+      <figcaption class="tour-scrim">
+        <div class="tour-topline"><span>Chrismaic homes</span><span id="tourCount">01 / 04</span></div>
+        <div class="tour-bottom"><div><h3 id="tourRoomTitle">Living room</h3><p id="tourRoomDescription">Light-filled spaces made for everyday living.</p></div>
+          <div class="tour-controls"><button type="button" id="tourPrev" aria-label="Previous room">←</button><button type="button" id="tourNext" aria-label="Next room">→</button></div>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="tour-rooms" role="group" aria-label="Choose a room">
+      <button class="tour-room" type="button" data-tour-index="0" aria-pressed="true">Living room</button>
+      <button class="tour-room" type="button" data-tour-index="1" aria-pressed="false">Kitchen</button>
+      <button class="tour-room" type="button" data-tour-index="2" aria-pressed="false">Open plan</button>
+      <button class="tour-room" type="button" data-tour-index="3" aria-pressed="false">Exterior</button>
+    </div>
+    <p class="tour-status" id="tourStatus" aria-live="polite"></p>
   </div>
 </section>
 
@@ -512,6 +562,56 @@
   toggle.addEventListener('click', function () {
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
+
+  // ============ LIGHTWEIGHT ROOM-BY-ROOM WALKTHROUGH ============
+  const tourRooms = [
+    { title: 'Living room', description: 'Light-filled spaces made for everyday living.', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80', alt: 'Warm modern living room with a view to the garden' },
+    { title: 'Kitchen', description: 'A calm, practical centre for cooking and gathering.', image: 'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=1200&q=80', alt: 'Modern kitchen with clean finishes and natural light' },
+    { title: 'Open plan', description: 'Room to connect, relax and make it your own.', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=80', alt: 'Open-plan home interior with warm contemporary furnishings' },
+    { title: 'Exterior', description: 'A welcoming place to come home to.', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80', alt: 'Contemporary family home surrounded by greenery' }
+  ];
+  const tourStage = document.getElementById('tourStage');
+  const tourImage = document.getElementById('tourImage');
+  const tourTitle = document.getElementById('tourRoomTitle');
+  const tourDescription = document.getElementById('tourRoomDescription');
+  const tourCount = document.getElementById('tourCount');
+  const tourStatus = document.getElementById('tourStatus');
+  const tourButtons = Array.from(document.querySelectorAll('.tour-room'));
+  let activeTourIndex = 0;
+  let tourRequest = 0;
+  function showTourRoom(index) {
+    activeTourIndex = (index + tourRooms.length) % tourRooms.length;
+    const room = tourRooms[activeTourIndex];
+    const request = ++tourRequest;
+    tourButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === activeTourIndex)));
+    tourStage.classList.add('is-changing');
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => {
+      if (request !== tourRequest) return;
+      tourImage.src = room.image;
+      tourImage.alt = room.alt;
+      tourTitle.textContent = room.title;
+      tourDescription.textContent = room.description;
+      tourCount.textContent = String(activeTourIndex + 1).padStart(2, '0') + ' / ' + String(tourRooms.length).padStart(2, '0');
+      tourStatus.textContent = room.title + '. ' + room.description;
+      requestAnimationFrame(() => tourStage.classList.remove('is-changing'));
+    };
+    image.onerror = () => tourStage.classList.remove('is-changing');
+    image.src = room.image;
+  }
+  tourButtons.forEach(button => button.addEventListener('click', () => showTourRoom(Number(button.dataset.tourIndex))));
+  document.getElementById('tourPrev').addEventListener('click', () => showTourRoom(activeTourIndex - 1));
+  document.getElementById('tourNext').addEventListener('click', () => showTourRoom(activeTourIndex + 1));
+  let tourPointerStart = null;
+  tourStage.addEventListener('pointerdown', event => { tourPointerStart = event.clientX; });
+  tourStage.addEventListener('pointerup', event => {
+    if (tourPointerStart === null) return;
+    const delta = event.clientX - tourPointerStart;
+    tourPointerStart = null;
+    if (Math.abs(delta) > 45) showTourRoom(activeTourIndex + (delta < 0 ? 1 : -1));
+  });
+  tourStage.addEventListener('pointercancel', () => { tourPointerStart = null; });
 
   // ============ FLICKER-FREE CONTINUOUS DECK ENGINE ============
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
