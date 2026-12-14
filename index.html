@@ -483,6 +483,25 @@
     .hero-visual::before { inset:12% -2%;opacity:.68; }
   }
 
+
+  /* Accessible compact navigation for touch and narrow screens */
+  .mobile-menu-btn { display:none; border:1px solid var(--border); border-radius:999px; width:42px; height:42px; background:var(--card); color:var(--ink); font-size:19px; cursor:pointer; }
+  @media (max-width:860px) {
+    nav { position:sticky; }
+    .mobile-menu-btn { display:grid; place-items:center; }
+    .nav-links { display:none; position:absolute; top:100%; left:0; right:0; padding:18px clamp(16px,4vw,32px) 22px; background:var(--paper); border-bottom:1px solid var(--border); box-shadow:var(--shadow); flex-direction:column; gap:0; }
+    .nav-links.is-open { display:flex; }
+    .nav-links a { padding:13px 2px; border-bottom:1px solid var(--border); }
+    .nav-links a:last-child { border-bottom:0; }
+    .nav-actions { margin-left:auto; }
+  }
+  @media (max-width:520px) {
+    .nav-actions .btn { display:none; }
+    .nav-inner { gap:10px; }
+    .logo { min-width:0; }
+    .logo div:first-child { font-size:.98rem!important; }
+  }
+
 </style>
 </head>
 <body>
@@ -493,13 +512,14 @@
       <div style="font-size: 1.15rem; font-weight: 900;">Chrismaic International Limited<span>.</span></div>
       <div style="font-size: .7rem; font-weight: 600; opacity: 0.6; letter-spacing: .1em; margin-top: 4px;">MURANG'A, KENYA</div>
     </div>
-    <div class="nav-links">
+    <div class="nav-links" id="siteNavLinks">
       <a href="#services">Services</a>
       <a href="#tour">Walkthrough</a>
       <a href="#work">Work</a>
       <a href="#trust">Why Us</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="mobile-menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
     <div class="nav-actions">
       <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       <a href="#contact" class="btn">Get a Quote</a>
@@ -699,6 +719,26 @@
 <script>
 (function () {
   'use strict';
+
+
+  const mobileMenu = document.getElementById('menuToggle');
+  const siteNav = document.getElementById('siteNavLinks');
+  if (mobileMenu && siteNav) {
+    mobileMenu.addEventListener('click', function () {
+      const open = siteNav.classList.toggle('is-open');
+      mobileMenu.setAttribute('aria-expanded', String(open));
+      mobileMenu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      mobileMenu.textContent = open ? '×' : '☰';
+    });
+    siteNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        siteNav.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-label', 'Open navigation');
+        mobileMenu.textContent = '☰';
+      });
+    });
+  }
 
   // ============ THEME TOGGLE ============
   const root = document.documentElement;
