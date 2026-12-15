@@ -502,6 +502,24 @@
     .logo div:first-child { font-size:.98rem!important; }
   }
 
+
+/* Premium responsive footer refresh */
+.company-footer{position:relative;background:radial-gradient(ellipse at 8% 0%,rgba(212,85,42,.16),transparent 38%),linear-gradient(145deg,#171916,#10120f);color:#f6f3ec;padding:clamp(3.5rem,7vw,6rem) 0 1.4rem;overflow:hidden}
+.company-footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(212,85,42,.8),transparent)}
+.company-footer .foot-grid{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.company-footer .foot-grid>div,.company-footer .foot-grid>nav{min-width:0}
+.company-footer .foot-grid h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#e58b67;margin:0 0 1.2rem}
+.company-footer .foot-grid a:not(.foot-cta){display:block;width:fit-content;color:rgba(246,243,236,.68);text-decoration:none;font-size:.88rem;margin:.7rem 0;transition:color .2s,transform .2s}
+.company-footer .foot-grid a:hover{color:#fff;transform:translateX(3px)}
+.company-footer .foot-brand p,.company-footer .foot-contact p{color:rgba(246,243,236,.58);font-size:.88rem;line-height:1.8;max-width:30ch}
+.company-footer .foot-cta{display:inline-flex;align-items:center;gap:1.6rem;padding:.8rem 1.1rem;margin-top:.7rem;border:1px solid rgba(229,139,103,.5);border-radius:999px;color:#f0b195;text-decoration:none;font-size:.8rem;font-weight:700;transition:background .2s}
+.company-footer .foot-cta:hover{background:rgba(212,85,42,.15)}
+.company-footer .foot-cta span{font-size:1rem}
+.company-footer .foot-note{display:block;border-top:1px solid rgba(255,255,255,.12);padding-top:.9rem;margin-top:1rem;color:rgba(246,243,236,.48);font: .65rem/1.7 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.company-footer .foot-bottom{position:relative;margin-top:3.5rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:rgba(246,243,236,.44);font-size:.75rem}
+.company-footer .foot-bottom a{color:#e58b67;text-decoration:none}
+@media(max-width:800px){.company-footer .foot-grid{grid-template-columns:1fr 1fr;gap:2.2rem}.company-footer .foot-brand{grid-column:1/-1}.company-footer .foot-contact{grid-column:1/-1}}
+@media(max-width:480px){.company-footer .foot-grid{grid-template-columns:1fr;gap:1.8rem}.company-footer .foot-brand,.company-footer .foot-contact{grid-column:1}.company-footer .foot-bottom{margin-top:2.2rem;align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -692,28 +710,29 @@
     <p>Tell us about your site, your timeline, and your budget. We'll come back with a clear, fixed-price plan.</p>
     <div class="cta-btns">
       <a href="mailto:hello@chrismaic.com" class="btn">Book a Consultation</a>
-      <a href="tel:+254700000000" class="btn ghost">Call the Site Lead</a>
+      <a href="mailto:hello@chrismaic.com?subject=Project%20enquiry" class="btn ghost">Email the Site Team</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER WITH LOCKED COLORS -->
-<footer>
+<footer class="company-footer">
   <div class="wrap foot-grid">
-    <div>
-      <div class="logo" style="color:#f6f3ec; margin-bottom:.6rem">Chrismaic International Limited<span>.</span></div>
-      <p style="max-width:28ch">Build local. Build strong. Build right. Murang'a, Kenya.</p>
+    <div class="foot-brand">
+      <div class="logo" style="color:#f6f3ec; margin-bottom:.8rem">Chrismaic International Limited<span>.</span></div>
+      <p>Build local. Build strong. Build right. Proudly based in Murang'a, Kenya.</p>
+      <a class="foot-cta" href="mailto:hello@chrismaic.com?subject=Project%20enquiry">Discuss a project <span>↗</span></a>
     </div>
-    <div><h4>Services</h4><a href="#services">Renovation</a><a href="#services">Maintenance</a><a href="#services">New Build</a></div>
-    <div><h4>Company</h4><a href="#work">Work</a><a href="#trust">Why Us</a><a href="#contact">Contact</a></div>
-    <div>
-      <h4>Contact</h4>
+    <nav aria-label="Construction services"><h4>What we do</h4><a href="#services">Renovation</a><a href="#services">Maintenance</a><a href="#services">New build</a></nav>
+    <nav aria-label="Company links"><h4>Company</h4><a href="#work">Selected work</a><a href="#trust">Why choose us</a><a href="#contact">Start a project</a></nav>
+    <div class="foot-contact">
+      <h4>Get in touch</h4>
       <a href="mailto:hello@chrismaic.com">hello@chrismaic.com</a>
-      <a href="tel:+254700000000">+254 700 000 000</a>
-      <p style="margin-top:.4rem">Murang'a, Kenya</p>
+      <p>Murang'a, Kenya</p>
+      <span class="foot-note">Construction · Renovation · Maintenance</span>
     </div>
   </div>
-  <div class="wrap foot-bottom"><span>© 2025 Chrismaic International Limited. All rights reserved.</span><span>Page-Flip 3D Deck.</span></div>
+  <div class="wrap foot-bottom"><span>© 2026 Chrismaic International Limited. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <script>
